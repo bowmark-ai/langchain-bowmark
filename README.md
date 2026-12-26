@@ -6,6 +6,8 @@ a page. Your agent looks up the functions it needs, writes a short script agains
 and Bowmark runs it on the live sites and returns structured data. The agent never
 drives a browser itself.
 
+Jigs: small pages built on Bowmark and published for anyone to use. Each one runs with your own logins on the sites it lists, and your agent can search, open and publish them. Browse the store at https://bowmark.ai/jigs.
+
 Full guide: [bowmark.ai/docs/langchain](https://bowmark.ai/docs/langchain)
 
 ## Install
@@ -14,8 +16,8 @@ Full guide: [bowmark.ai/docs/langchain](https://bowmark.ai/docs/langchain)
 pip install langchain-bowmark
 ```
 
-Create an API key at [bowmark.ai/dashboard/keys](https://bowmark.ai/dashboard/keys) and
-export it:
+Create an API key at [bowmark.ai/dashboard/keys](https://bowmark.ai/dashboard/keys)
+(new accounts start with a free $10) and export it:
 
 ```bash
 export BOWMARK_API_KEY="bmk_..."
@@ -60,6 +62,31 @@ from langchain_bowmark import BowmarkGetLibrary, BowmarkRun
 print(BowmarkGetLibrary().invoke({"query": "read a web page"}))
 print(BowmarkRun().invoke({"script": 'return (await bowmark.read.page("https://example.com")).title;'}))
 ```
+
+## How do I give a LangChain agent reliable access to websites?
+
+Give it the two tools above. The agent asks `bowmark_get_library` which typed functions cover its task, writes a short script against them, and runs it with `bowmark_run`. The result comes back as JSON the agent can read, so it does not parse pages or control a browser.
+
+This script ran on 2026-12-25 with `langchain-bowmark` from PyPI and a Bowmark API key. It asks for shopping offers across stores:
+
+```python
+from langchain_bowmark import BowmarkRun
+
+script = """
+const r = await bowmark.retail.search({ query: "sony wh-1000xm5" });
+return r.results.slice(0, 3).map(x => ({ store: x.store, price: x.price, inStock: x.inStock }));
+"""
+print(BowmarkRun().invoke({"script": script}))
+```
+
+```json
+{"ok": true, "status": "ok", "result": [
+  {"price": 249.99, "store": "bestbuy", "inStock": false},
+  {"price": 269.89, "store": "walmart", "inStock": true},
+  {"price": 293.99, "store": "walmart", "inStock": true}], "error": null}
+```
+
+Check `ok` and `error` on every run. A failed run returns `ok: false` with the error text, so the agent can change the script and retry. Every account starts with a free $10. More jobs: [Give a LangChain agent access to websites](https://bowmark.ai/use-cases/langchain-agent-website-access).
 
 ## Development
 
