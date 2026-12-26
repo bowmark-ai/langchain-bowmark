@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Bowmark AI", email = "christopher@bowmark.ai" }]
-keywords = ["langchain", "bowmark", "agents", "tools", "web", "mcp"]
+keywords = ["langchain", "bowmark", "agents", "tools", "web", "mcp", "mcp-server", "web-scraping", "web-data", "typed-functions"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
