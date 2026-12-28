@@ -17,7 +17,7 @@ pip install langchain-bowmark
 ```
 
 Create an API key at [bowmark.ai/dashboard/keys](https://bowmark.ai/dashboard/keys)
-(new accounts start with a free $10) and export it:
+(new accounts start with 300 free runs) and export it:
 
 ```bash
 export BOWMARK_API_KEY="bmk_..."
@@ -86,7 +86,7 @@ print(BowmarkRun().invoke({"script": script}))
   {"price": 293.99, "store": "walmart", "inStock": true}], "error": null}
 ```
 
-Check `ok` and `error` on every run. A failed run returns `ok: false` with the error text, so the agent can change the script and retry. Every account starts with a free $10. More jobs: [Give a LangChain agent access to websites](https://bowmark.ai/use-cases/langchain-agent-website-access).
+Check `ok` and `error` on every run. A failed run returns `ok: false` with the error text, so the agent can change the script and retry. Every account starts with 300 free runs. More jobs: [Give a LangChain agent access to websites](https://bowmark.ai/use-cases/langchain-agent-website-access).
 
 ## Development
 
